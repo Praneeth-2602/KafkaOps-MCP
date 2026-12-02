@@ -1,0 +1,30 @@
+# Local Compose broker. No secrets belong in this file.
+# SASL passwords are environment variable names, for example KAFKA_SASL_PASSWORD.
+clusters:
+  local:
+    bootstrap_servers: localhost:9092
+    security_protocol: PLAINTEXT
+    writes_enabled: false
+    call_timeout_seconds: 10
+    group_allowlist:
+      - ".*"
+    topic_allowlist:
+      - ".*"
+
+thresholds:
+  lag_small_messages: 100
+  consume_near_zero_per_sec: 1
+  skew_share: 0.6
+  member_set_changes: 2
+  window_seconds: 60
+  sample_retention_hours: 24
+  plan_expiry_minutes: 10
+  max_partitions_per_plan: 64
+  max_messages_sampled_per_hour: 5000
+  sampler_timeout_seconds: 5
+
+audit:
+  jsonl_path: var/audit.jsonl
+  topic: kafkaops.audit
+
+sample_messages: false
