@@ -1,0 +1,41 @@
+[project]
+name = "kafkaops-mcp"
+version = "0.1.0"
+description = "Local MCP server for bounded Kafka diagnosis."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "confluent-kafka>=2.11,<3",
+    "mcp>=2,<3",
+    "pydantic>=2",
+    "pyyaml>=6",
+]
+
+[project.scripts]
+kafkaops = "kafkaops.server:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "integration: requires KAFKAOPS_INTEGRATION=1 and a Compose broker on localhost:9092",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
